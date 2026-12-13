@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الاختبارات والتحديات | وعي</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+    padding: 25px 7%;
+}
+
+header {
+    background: #111c32;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    color: #55aaff;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+header a {
+    color: #dce8f7;
+    text-decoration: none;
+}
+
+h1 {
+    color: #55aaff;
+    margin-bottom: 12px;
+}
+
+.intro {
+    color: #aebed2;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.quiz {
+    background: #111c32;
+    border: 1px solid #263957;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.quiz h3 {
+    margin-bottom: 18px;
+    line-height: 1.7;
+}
+
+.quiz label {
+    display: block;
+    background: #1a2942;
+    padding: 13px;
+    border-radius: 8px;
+    margin: 10px 0;
+    cursor: pointer;
+    line-height: 1.6;
+}
+
+.quiz input {
+    margin-left: 8px;
+}
+
+button {
+    background: #2878c7;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+#result {
+    margin-top: 20px;
+    line-height: 1.8;
+    color: #55aaff;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">WAEI | وعي</div>
+    <a href="dashboard.html">العودة إلى لوحة التحكم</a>
+</header>
+
+<h1>الاختبارات والتحديات</h1>
+
+<p class="intro">
+اختبر معلوماتك في الأمن السيبراني، واكتشف مستوى فهمك من خلال الأسئلة التالية.
+</p>
+
+<form id="quizForm">
+
+<div class="quiz">
+<h3>1. ما المقصود بالأمن السيبراني؟</h3>
+
+<label><input type="radio" name="q1" value="a"> حماية الأنظمة والشبكات والبيانات</label>
+<label><input type="radio" name="q1" value="b"> تصميم المواقع فقط</label>
+<label><input type="radio" name="q1" value="c"> زيادة سرعة الإنترنت</label>
+</div>
+
+<div class="quiz">
+<h3>2. أي من التالي يمثل كلمة مرور أقوى؟</h3>
+
+<label><input type="radio" name="q2" value="a"> 123456</label>
+<label><input type="radio" name="q2" value="b"> password</label>
+<label><input type="radio" name="q2" value="c"> استخدام عبارة مرور طويلة وفريدة</label>
+</div>
+
+<div class="quiz">
+<h3>3. ماذا تفعل عند وصول رابط من مصدر مجهول؟</h3>
+
+<label><input type="radio" name="q3" value="a"> أفتحه مباشرة</label>
+<label><input type="radio" name="q3" value="b"> أرسله إلى أصدقائي</label>
+<label><input type="radio" name="q3" value="c"> أتحقق من مصدره ولا أفتحه قبل التأكد</label>
+</div>
+
+<button type="submit">إظهار النتيجة</button>
+
+</form>
+
+<div id="result"></div>
+
+<script>
+document.getElementById("quizForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let answers = {
+        q1: "a",
+        q2: "c",
+        q3: "c"
+    };
+
+    let score = 0;
+
+    for (let question in answers) {
+        let selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (!selected) {
+            document.getElementById("result").textContent =
+                "يرجى الإجابة عن جميع الأسئلة أولاً.";
+            return;
+        }
+
+        if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    document.getElementById("result").textContent =
+        "نتيجتك: " + score + " من 3 — " +
+        (score === 3 ? "ممتاز! جميع إجاباتك صحيحة." : "أحسنت! استمر بالتعلم والتطوير.");
+});
+  if (score === 3) {
+    localStorage.setItem("basicTestPassed", "true");
+  }
+</script>
+
+</body>
+</html>

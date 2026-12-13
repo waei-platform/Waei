@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وعي | WAEI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    border-bottom: 1px solid #1c3553;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #35a9ff;
+}
+
+.logo span {
+    color: white;
+}
+
+nav a {
+    color: #c4d4e8;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #35a9ff;
+}
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: radial-gradient(
+        circle at top,
+        #12365b,
+        #071426 65%
+    );
+}
+
+.tag {
+    color: #55b9ff;
+    border: 1px solid #2675b4;
+    padding: 9px 20px;
+    border-radius: 30px;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #35a9ff;
+}
+
+.hero p {
+    color: #b4c6da;
+    font-size: 18px;
+    line-height: 1.9;
+    max-width: 600px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 35px;
+    background: #1689e8;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #0870c5;
+}
+
+.section {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.section > p {
+    color: #a8bdd3;
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #10243c;
+    border: 1px solid #1d3d5e;
+    padding: 30px 20px;
+    border-radius: 14px;
+}
+
+.card .icon {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    color: #54b8ff;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #b4c6da;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8da6c0;
+    border-top: 1px solid #1c3553;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 5px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+<header>
+    <div class="logo">وعي <span>| WAEI</span></div>
+
+    <nav>
+        <a href="#">الرئيسية</a>
+        <a href="#about">عن المنصة</a>
+        <a href="#paths">المسارات</a>
+        <a href="#contact">تواصل معنا</a>
+    </nav>
+</header>
+<section class="hero">
+    <div class="tag">منصة الأمن السيبراني التعليمية</div>
+
+    <h1>عالم رقمي أكثر <span>أماناً</span></h1>
+
+    <p>
+        اكتشف عالم الأمن السيبراني، وابدأ رحلتك
+        في تعلم حماية المعلومات والأنظمة الرقمية
+        من المستوى المبتدئ إلى المستوى المتقدم.
+    </p>
+
+    <a href="#paths" class="btn">ابدأ التعلّم الآن ←</a>
+</section>
+
+<section class="section" id="about">
+    <h2>لماذا وعي؟</h2>
+    <p>المعرفة هي خط الدفاع الأول في العالم الرقمي.</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🛡️</div>
+            <h3>حماية رقمية</h3>
+            <p>تعلم أساسيات حماية حساباتك ومعلوماتك الشخصية.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎓</div>
+            <h3>تعلم تدريجي</h3>
+            <p>مسارات تعليمية تبدأ من الأساسيات وتتطور معك.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>تطبيق عملي</h3>
+            <p>اختبر معلوماتك من خلال تحديات وتدريبات تعليمية آمنة.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="paths">
+  
+    <h2>المسارات التعليمية</h2>
+    <p>اختر مستواك وابدأ رحلتك.</p>
+  
+    <div class="cards">
+  
+<a href="course.html" class="card" style="display:block; text-decoration:none; color:inherit;">
+    <h3>المستوى المبتدئ</h3>
+    <p>مقدمة في الأمن السيبراني ومفاهيم الحماية.</p>
+</a>
+
+  <a href="networks.html" class="card" style="display:block; text-decoration:none; color:inherit;">
+    <h3>المستوى المتوسط</h3>
+    <p>الشبكات والتشفير وأساسيات أمن المعلومات.</p>
+  </a>
+<a href="advanced.html" class="card" style="display:block; text-decoration:none; color:inherit;">
+    <h3>المستوى المتقدم</h3>
+    <p>مفاهيم متقدمة وتحليل التهديدات الأمنية.</p>
+</a>
+  </div>
+</section>
+
+</body>
+</html>

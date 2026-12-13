@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | WAEI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #111c32;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #263957;
+        }
+
+        .logo {
+            color: #55aaff;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        header a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #142c4d, #1b4775);
+            padding: 35px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #d2e5ff;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            margin: 30px 0 18px;
+            font-size: 22px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: #152238;
+            border: 1px solid #263957;
+            padding: 23px;
+            border-radius: 13px;
+        }
+
+        .card h3 {
+            color: #70b7ff;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #c5d0df;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .number {
+            font-size: 27px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .progress {
+            background: #263957;
+            height: 10px;
+            border-radius: 10px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress span {
+            display: block;
+            width: 25%;
+            height: 100%;
+            background: #55aaff;
+            border-radius: 10px;
+        }
+
+        .action {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 18px;
+            background: #2878c7;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8998ad;
+            margin-top: 50px;
+            border-top: 1px solid #263957;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 92%;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+<header>
+    <div class="logo">WAEI | وعي</div>
+    <a href="waei.html">الرئيسية</a>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>مرحباً بك في وعي 👋</h1>
+        <p>
+            رحلتك في عالم الأمن السيبراني تبدأ من هنا.
+            تعلّم، اختبر معلوماتك، وطوّر مهاراتك خطوة بخطوة.
+        </p>
+    </section>
+
+    <h2 class="section-title">ملخص التعلّم</h2>
+
+    <section class="stats">
+
+        <div class="card">
+            <h3>المستوى الحالي</h3>
+            <p>مستوى المبتدئين</p>
+        </div>
+      <div class="card">
+    <h3>الدورات المكتملة</h3>
+    <div class="number" id="completedCourses">0</div>
+</div>
+
+<div class="card">
+    <h3>الاختبارات</h3>
+    <div class="number" id="completedTests">0</div>
+</div>
+      
+
+    </section>
+
+    <h2 class="section-title">تقدّمك التعليمي</h2>
+
+    <div class="card">
+        <p>نسبة إكمال رحلتك التعليمية</p>
+        <div class="number" id="progressText">0%</div>
+
+        <div class="progress">
+            <span id="progressBar"></span>
+        </div>
+    </div>
+
+    <h2 class="section-title">المسارات التعليمية</h2>
+
+    <section class="stats">
+
+        <div class="card">
+            <h3>أساسيات الأمن السيبراني</h3>
+            <p>تعرّف على مفاهيم الأمن السيبراني وأهميته.</p>
+            <a href="course.html" class="action">ابدأ التعلّم</a>
+        </div>
+
+        <div class="card">
+            <h3>أمن الشبكات</h3>
+            <p>تعلّم أساسيات حماية الشبكات والاتصالات.</p>
+            <a href="networks.html" class="action">ابدأ التعلّم</a>
+        </div>
+
+        <div class="card">
+            <h3>أمن المعلومات</h3>
+            <p>تعرّف على حماية البيانات والخصوصية.</p>
+            <a href="information.html" class="action">ابدأ التعلّم</a>
+        </div>
+
+        <div class="card">
+            <h3>الوعي الرقمي</h3>
+            <p>تعلّم كيف تحمي نفسك أثناء استخدام الإنترنت.</p>
+            <a href="digital.html" class="action">ابدأ التعلّم</a>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">أدوات التعلّم</h2>
+
+    <section class="stats">
+
+        <div class="card">
+            <h3>المساعد الذكي</h3>
+            <p>اسأل عن أي مفهوم في الأمن السيبراني.</p>
+            <a href="#" class="action">قريباً</a>
+        </div>
+
+        <div class="card">
+            <h3>الاختبارات والتحديات</h3>
+            <p>اختبر معلوماتك وطوّر فهمك.</p>
+            <a href="tests.html" class="action">ابدأ الاختبارات</a>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    WAEI © 2026 - منصة وعي للتوعية بالأمن السيبراني
+</footer>
+<script>
+let totalCompleted = 0;
+
+for (let i = 0; i < localStorage.length; i++) {
+    let key = localStorage.key(i);
+
+    if (
+        key.endsWith("Completed") &&
+        localStorage.getItem(key) === "true"
+    ) {
+        totalCompleted++;
+    }
+}
+
+document.getElementById("completedCourses").textContent = totalCompleted;
+
+ const totalCourses = 5;
+
+const percentage = Math.min(
+    Math.round((totalCompleted / totalCourses) * 100),
+    100
+);
+
+document.getElementById("progressText").textContent =
+    percentage + "%";
+
+document.getElementById("progressBar").style.width =
+    percentage + "%";
+  let totalTests = 0;
+
+for (let i = 0; i < localStorage.length; i++) {
+    let key = localStorage.key(i);
+
+    if (
+        key.endsWith("TestPassed") &&
+        localStorage.getItem(key) === "true"
+    ) {
+        totalTests++;
+    }
+}
+
+document.getElementById("completedTests").textContent = totalTests;
+</script>
+</body>
+</html>

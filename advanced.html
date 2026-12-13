@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المستوى المتقدم | WAEI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+}
+
+header {
+    background: #111c32;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #263957;
+}
+
+.logo {
+    color: #55aaff;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+a {
+    color: #55aaff;
+    text-decoration: none;
+}
+
+.container {
+    padding: 50px 7%;
+}
+
+h1 {
+    color: #55aaff;
+    margin-bottom: 15px;
+}
+
+.intro, .lesson, .quiz {
+    background: #111c32;
+    border: 1px solid #263957;
+    border-radius: 12px;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+p {
+    line-height: 1.9;
+    color: #d1d9e6;
+}
+
+button {
+    background: #2878c8;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #aab8cc;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">وعي | WAEI</div>
+    <a href="dashboard.html">لوحة التحكم</a>
+</header>
+
+<div class="container">
+
+    <h1>المستوى المتقدم</h1>
+
+    <div class="intro">
+        <p>
+            مرحباً بك في المستوى المتقدم من منصة وعي.
+            ستتعرف في هذا المسار على مفاهيم متقدمة
+            في الأمن السيبراني وتحليل التهديدات.
+        </p>
+    </div>
+
+    
+<div class="lesson">
+    <h2>الدرس الأول: تحليل التهديدات</h2>
+    <button onclick="startLesson(1)">ابدأ الدرس</button>
+    <div id="lessonContent1" style="display:none;">
+        <p>تحليل التهديدات هو عملية التعرف على المخاطر الرقمية وفهم تأثيرها على الأنظمة والمعلومات.</p>
+        <button onclick="completeLesson(1)">إنهاء الدرس</button>
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>الدرس الثاني: إدارة المخاطر</h2>
+    <button onclick="startLesson(2)">ابدأ الدرس</button>
+    <div id="lessonContent2" style="display:none;">
+        <p>إدارة المخاطر تساعد المؤسسات على تحديد المخاطر الأمنية وتقييمها والتعامل معها.</p>
+        <button onclick="completeLesson(2)">إنهاء الدرس</button>
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>الدرس الثالث: الاستجابة للحوادث</h2>
+    <button onclick="startLesson(3)">ابدأ الدرس</button>
+    <div id="lessonContent3" style="display:none;">
+        <p>الاستجابة للحوادث هي مجموعة إجراءات منظمة للتعامل مع الحوادث الأمنية وتقليل آثارها.</p>
+        <button onclick="completeLesson(3)">إنهاء الدرس</button>
+    </div>
+</div>
+
+<div class="lesson">
+    <h2>الدرس الرابع: أمن الأنظمة</h2>
+    <button onclick="startLesson(4)">ابدأ الدرس</button>
+    <div id="lessonContent4" style="display:none;">
+        <p>يهتم أمن الأنظمة بحماية الأجهزة والبرامج والبيانات من الوصول غير المصرح به.</p>
+        <button onclick="completeLesson(4)">إنهاء الدرس</button>
+    </div>
+</div>
+
+
+    <div class="quiz">
+        <h2>اختبار المستوى المتقدم</h2>
+        <p>ما الهدف من تحليل التهديدات؟</p>
+
+        <label><input type="radio" name="answer" value="a"> زيادة سرعة الإنترنت</label><br><br>
+        <label><input type="radio" name="answer" value="b"> التعرف على المخاطر الأمنية وفهمها</label><br><br>
+        <label><input type="radio" name="answer" value="c"> تغيير تصميم الموقع</label><br><br>
+
+        <button onclick="checkQuiz()">تحقق من الإجابة</button>
+        <p id="result"></p>
+    </div>
+
+</div>
+
+<footer>
+    وعي | WAEI © 2026
+</footer>
+
+<script>
+function startLesson(number) {
+    document.getElementById("lessonContent" + number).style.display = "block";
+}
+
+function checkCompletion() {
+    let allLessonsCompleted = true;
+
+    for (let i = 1; i <= 4; i++) {
+        if (localStorage.getItem("advancedLesson_lesson" + i) !== "done") {
+            allLessonsCompleted = false;
+        }
+    }
+
+    if (allLessonsCompleted && localStorage.getItem("advancedTestPassed") === "true") {
+        localStorage.setItem("advancedCompleted", "true");
+    } else {
+        localStorage.removeItem("advancedCompleted");
+    }
+}
+
+function completeLesson(number) {
+    localStorage.setItem("advancedLesson_lesson" + number, "done");
+    alert("تم إنهاء الدرس بنجاح");
+    checkCompletion();
+}
+
+function checkQuiz() {
+    let answer = document.querySelector('input[name="answer"]:checked');
+    let result = document.getElementById("result");
+
+    if (!answer) {
+        result.textContent = "اختاري إجابة أولاً";
+        return;
+    }
+
+    if (answer.value === "b") {
+        result.textContent = "إجابة صحيحة! أحسنتِ.";
+        localStorage.setItem("advancedTestPassed", "true");
+        checkCompletion();
+    } else {
+        result.textContent = "الإجابة غير صحيحة، حاولي مرة أخرى.";
+    }
+}
+</script>
+
+</body>
+</html>

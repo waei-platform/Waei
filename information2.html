@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أمن المعلومات | WAEI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: white;
+        }
+
+        header {
+            background: #111c32;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #263957;
+        }
+
+        .logo {
+            color: #55aaff;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 950px;
+            margin: 40px auto;
+        }
+
+        .intro {
+            background: linear-gradient(120deg, #142c4d, #1b4775);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .intro h1 {
+            margin-bottom: 15px;
+            font-size: 27px;
+        }
+
+        .intro p {
+            color: #d2e5ff;
+            line-height: 1.9;
+        }
+
+        .section-title {
+            margin: 30px 0 18px;
+            font-size: 23px;
+        }
+
+        .lesson {
+            background: #152238;
+            border: 1px solid #263957;
+            padding: 22px;
+            border-radius: 13px;
+            margin-bottom: 17px;
+        }
+
+        .lesson h3 {
+            color: #70b7ff;
+            margin-bottom: 12px;
+        }
+
+        .lesson p {
+            color: #c5d0df;
+            line-height: 1.9;
+        }
+
+        .lesson button,
+        .quiz button {
+            background: #2878c7;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .lesson button:hover,
+        .quiz button:hover {
+            background: #3594ed;
+        }
+
+        .lesson-content {
+            display: none;
+            margin-top: 18px;
+            padding: 15px;
+            background: #0e192c;
+            border-radius: 9px;
+            line-height: 2;
+            color: #dce8f7;
+        }
+
+        .quiz {
+            background: #152238;
+            border: 1px solid #263957;
+            padding: 25px;
+            border-radius: 13px;
+            margin-top: 30px;
+        }
+
+        .quiz h3 {
+            color: #70b7ff;
+            margin-bottom: 18px;
+        }
+
+        .quiz label {
+            display: block;
+            margin: 15px 0;
+            color: #dce8f7;
+            line-height: 1.8;
+        }
+
+        #result {
+            margin-top: 18px;
+            line-height: 1.8;
+            color: #70b7ff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8998ad;
+            margin-top: 50px;
+        }
+
+        footer a {
+            color: #70b7ff;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">WAEI | وعي</div>
+    <a href="dashboard.html">لوحة التحكم</a>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <h1>أمن المعلومات</h1>
+        <p>
+            أهلاً بك في دورة أمن المعلومات.
+            سنتعرف على حماية البيانات والخصوصية،
+            والعناصر الأساسية التي تساعد على الحفاظ على المعلومات.
+        </p>
+    </section>
+
+    <h2 class="section-title">محتويات الدورة</h2>
+
+    <section class="lesson">
+        <h3>الدرس الأول: مفهوم أمن المعلومات</h3>
+        <p>تعرّف على مفهوم أمن المعلومات وأهدافه.</p>
+
+        <button onclick="toggleLesson('lesson1', this)">ابدأ الدرس</button>
+
+        <div class="lesson-content" id="lesson1">
+            <p>
+                أمن المعلومات هو مجموعة من الإجراءات والتقنيات
+                التي تهدف إلى حماية المعلومات من الوصول غير المصرح به
+                أو التعديل أو التلف.
+            </p>
+        </div>
+
+        <button onclick="markLessonComplete('lesson1')">أنهيت الدرس</button>
+    </section>
+
+    <section class="lesson">
+        <h3>الدرس الثاني: عناصر أمن المعلومات</h3>
+        <p>تعرّف على العناصر الثلاثة الأساسية لأمن المعلومات.</p>
+
+        <button onclick="toggleLesson('lesson2', this)">ابدأ الدرس</button>
+
+        <div class="lesson-content" id="lesson2">
+            <p>
+                يعتمد أمن المعلومات على ثلاثة عناصر أساسية:
+                السرية، السلامة، والتوافر.
+            </p>
+        </div>
+
+        <button onclick="markLessonComplete('lesson2')">أنهيت الدرس</button>
+    </section>
+
+    <section class="lesson">
+        <h3>الدرس الثالث: حماية البيانات</h3>
+        <p>تعرّف على الطرق الأساسية لحماية البيانات.</p>
+
+        <button onclick="toggleLesson('lesson3', this)">ابدأ الدرس</button>
+
+        <div class="lesson-content" id="lesson3">
+            <p>
+                تساعد حماية البيانات على منع الوصول غير المصرح به،
+                ويمكن تحقيق ذلك باستخدام كلمات مرور قوية
+                وتحديث البرامج والنسخ الاحتياطي.
+            </p>
+        </div>
+
+        <button onclick="markLessonComplete('lesson3')">أنهيت الدرس</button>
+    </section>
+
+    <section class="lesson">
+        <h3>الدرس الرابع: الخصوصية الرقمية</h3>
+        <p>تعرّف على أهمية حماية معلوماتك الشخصية.</p>
+
+        <button onclick="toggleLesson('lesson4', this)">ابدأ الدرس</button>
+
+        <div class="lesson-content" id="lesson4">
+            <p>
+                الخصوصية الرقمية تعني المحافظة على المعلومات الشخصية
+                والتحكم في طريقة مشاركتها واستخدامها عبر الإنترنت.
+            </p>
+        </div>
+
+        <button onclick="markLessonComplete('lesson4')">أنهيت الدرس</button>
+    </section>
+
+    <h2 class="section-title">اختبر معلوماتك</h2>
+
+    <section class="quiz">
+        <h3>السؤال الأول: ما المقصود بسرية المعلومات؟</h3>
+
+        <form id="quizForm">
+
+            <label>
+                <input type="radio" name="answer" value="a">
+                إتاحة المعلومات للجميع
+            </label>
+
+            <label>
+                <input type="radio" name="answer" value="b">
+                منع الوصول إلى المعلومات من الأشخاص غير المصرح لهم
+            </label>
+
+            <label>
+                <input type="radio" name="answer" value="c">
+                حذف المعلومات
+            </label>
+
+            <button type="submit">تحقق من الإجابة</button>
+
+        </form>
+
+        <div id="result"></div>
+    </section>
+
+</main>
+
+<footer>
+    <a href="dashboard.html">العودة إلى لوحة التحكم</a>
+    <p>WAEI © 2026 - منصة وعي للتوعية بالأمن السيبراني</p>
+</footer>
+
+<script>
+
+function checkCourseCompletion() {
+
+    let lessons = ["lesson1", "lesson2", "lesson3", "lesson4"];
+
+    let allLessonsCompleted = lessons.every(id =>
+        localStorage.getItem("informationLesson_" + id) === "true"
+    );
+
+    let testPassed =
+        localStorage.getItem("informationTestPassed") === "true";
+
+    if (allLessonsCompleted && testPassed) {
+        localStorage.setItem("informationCompleted", "true");
+    } else {
+        localStorage.removeItem("informationCompleted");
+    }
+}
+
+function markLessonComplete(lessonId) {
+
+    let lesson = document.getElementById(lessonId);
+
+    if (lesson.style.display !== "block") {
+        alert("افتح الدرس واقرأه أولاً.");
+        return;
+    }
+
+    localStorage.setItem("informationLesson_" + lessonId, "true");
+
+    alert("تم تسجيل إكمال الدرس بنجاح.");
+
+    checkCourseCompletion();
+}
+
+function toggleLesson(id, button) {
+
+    let lesson = document.getElementById(id);
+
+    if (lesson.style.display === "block") {
+        lesson.style.display = "none";
+        button.textContent = "ابدأ الدرس";
+    } else {
+        lesson.style.display = "block";
+        button.textContent = "إغلاق الدرس";
+    }
+}
+
+document.getElementById("quizForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let answer = document.querySelector('input[name="answer"]:checked');
+    let result = document.getElementById("result");
+
+    if (!answer) {
+        result.textContent = "يرجى اختيار إجابة أولاً.";
+        return;
+    }
+
+    if (answer.value === "b") {
+
+        result.textContent = "إجابة صحيحة! أحسنت.";
+
+        localStorage.setItem("informationTestPassed", "true");
+
+        checkCourseCompletion();
+
+    } else {
+
+        result.textContent = "إجابة غير صحيحة، حاول مرة أخرى.";
+
+    }
+
+});
+
+checkCourseCompletion();
+
+</script>
+
+</body>
+</html>
